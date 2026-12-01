@@ -132,6 +132,24 @@ export const personalNotes: string[] = [
 // ─── About ───────────────────────────────────────────────────────────────────
 
 export const aboutContent = {
+  /**
+   * Specific topics backed by projects or posts on this site. Used as the Person schema's
+   * knowsAbout, so search engines and AI tools can match the site to these subjects.
+   */
+  expertise: [
+    "Full-stack web development",
+    "LLM agents with human approval",
+    "Graph databases (FalkorDB)",
+    "Security investigation",
+    "Options analytics (open interest, Max Pain, gamma exposure)",
+    "Robust regression (RANSAC)",
+    "Spreadsheet formula recovery",
+    "Streaming statistics (Welford's algorithm)",
+    "Next.js",
+    "FastAPI",
+    "TypeScript",
+    "Python",
+  ],
   interests: [
     "Artificial Intelligence",
     "Distributed Systems",

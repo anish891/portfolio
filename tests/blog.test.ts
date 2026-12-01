@@ -51,6 +51,18 @@ describe("parsePostSource", () => {
     expect(() => parsePostSource("bad.mdx", raw)).toThrow(/content\/blog\/bad\.mdx/);
   });
 
+  it("reads an optional updated date and leaves it out when absent", () => {
+    expect(parsePostSource("p.mdx", valid("updated: 2026-11-02\n")).updated).toBe("2026-11-02");
+    expect(parsePostSource("p.mdx", valid())).not.toHaveProperty("updated");
+  });
+
+  it.each([
+    ["updated: soon\n", /"updated" is not a valid date/],
+    ["updated: 2026-10-01\n", /"updated" is earlier than "date"/],
+  ])("rejects a bad updated date (%s)", (extra, message) => {
+    expect(() => parsePostSource("p.mdx", valid(extra))).toThrow(message);
+  });
+
   it("accepts a project reference that exists", () => {
     expect(parsePostSource("p.mdx", valid(`project: ${projects[0].id}\n`)).project).toBe(projects[0].id);
   });

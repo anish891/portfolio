@@ -59,7 +59,10 @@ export default function Home() {
                 <Link href={`/projects/${project.id}`}>{project.title}</Link>
               </h3>
               <p className="mt-1">{project.description}</p>
-              <p className="ui muted mt-1.5">{project.techStack.join(" · ")}</p>
+              {project.proof.length > 0 && (
+                <p className="ui mt-1.5">{project.proof.join(" · ")}</p>
+              )}
+              <p className="ui muted mt-1">{project.techStack.join(" · ")}</p>
               <div className="mt-1">
                 <ProjectWriteUps posts={getPostsForProject(project.id)} />
               </div>

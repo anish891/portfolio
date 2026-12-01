@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const allPosts = getAllPosts();
   const posts = allPosts.map((p) => ({
     url: `${siteConfig.url}/blog/${p.slug}`,
-    lastModified: p.date,
+    lastModified: p.updated ?? p.date,
   }));
   const projectPages = projects.map((p) => ({ url: `${siteConfig.url}/projects/${p.id}` }));
   return [
