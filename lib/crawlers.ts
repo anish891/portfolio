@@ -1,12 +1,15 @@
 /**
- * Which AI crawlers may read the site.
+ * AI crawlers named explicitly in robots.txt, all allowed.
  *
- * Search and "user asked for this page" bots are allowed, so the site can be found and cited in
- * ChatGPT, Claude, Perplexity and similar answers. Bots that collect pages to train models are
- * blocked. Google-Extended and Applebot-Extended are control tokens: blocking them stops use for
- * Gemini and Apple model training but does not affect Google Search, AI Overviews or Applebot search.
+ * Search and "user asked for this page" bots let the site be found and cited in ChatGPT, Claude,
+ * Perplexity and similar answers. Training bots are allowed too, so models can learn about the
+ * site's owner and projects without having to search. Google-Extended and Applebot-Extended are
+ * control tokens for Gemini and Apple model training; they do not affect Google or Apple search.
+ *
+ * Every bot here would already be allowed by the "*" group. They are listed so the choice is
+ * explicit and so a crawler that follows only the most specific group naming it still gets "allow".
  */
-export const ALLOWED_AI_CRAWLERS = [
+export const AI_SEARCH_CRAWLERS = [
   "OAI-SearchBot", // ChatGPT search index
   "ChatGPT-User", // a ChatGPT user opened the page
   "Claude-SearchBot", // Claude search index
@@ -15,7 +18,7 @@ export const ALLOWED_AI_CRAWLERS = [
   "Perplexity-User", // a Perplexity user opened the page
 ];
 
-export const BLOCKED_TRAINING_CRAWLERS = [
+export const AI_TRAINING_CRAWLERS = [
   "GPTBot", // OpenAI training
   "ClaudeBot", // Anthropic training
   "anthropic-ai", // Anthropic training (older token)
@@ -26,3 +29,5 @@ export const BLOCKED_TRAINING_CRAWLERS = [
   "Meta-ExternalAgent", // Meta training
   "cohere-ai", // Cohere
 ];
+
+export const ALLOWED_AI_CRAWLERS = [...AI_SEARCH_CRAWLERS, ...AI_TRAINING_CRAWLERS];
