@@ -73,4 +73,9 @@ describe("page schema", () => {
       publisher: { "@id": PERSON_ID },
     });
   });
+
+  it("blog posting uses the updated date as dateModified when there is one", () => {
+    const b = blogPosting({ slug: "tea", title: "T", description: "D", date: "2026-10-23", updated: "2026-11-02", tags: [] });
+    expect(b).toMatchObject({ datePublished: "2026-10-23", dateModified: "2026-11-02" });
+  });
 });

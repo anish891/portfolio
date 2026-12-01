@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
-    article: { publishedTime: post.date, tags: post.tags },
+    article: { publishedTime: post.date, modifiedTime: post.updated, tags: post.tags },
     ownImage: true,
   });
 }
@@ -55,8 +55,13 @@ export default async function PostPage({ params }: Props) {
           </Link>
           <h1 className="page-title mt-6">{post.title}</h1>
           <p className="ui muted mt-3">
-            <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min
-            read
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.updated && post.updated !== post.date && (
+              <>
+                {" "}· Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+              </>
+            )}{" "}
+            · {post.readingMinutes} min read
           </p>
           {post.tags.length > 0 && (
             <div className="mt-1">

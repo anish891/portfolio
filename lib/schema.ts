@@ -24,7 +24,7 @@ export function siteGraph() {
         description: BIO,
         email: `mailto:${heroContent.email}`,
         address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
-        knowsAbout: aboutContent.interests,
+        knowsAbout: aboutContent.expertise,
         sameAs: socialLinks.filter((l) => l.icon !== "Mail").map((l) => l.url),
       },
       {
@@ -139,6 +139,7 @@ export interface PostForSchema {
   title: string;
   description: string;
   date: string;
+  updated?: string;
   tags: string[];
 }
 
@@ -153,7 +154,7 @@ export function blogPosting(post: PostForSchema) {
     url,
     mainEntityOfPage: url,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     inLanguage: "en",
     keywords: post.tags.join(", "),
     image: `${url}/opengraph-image`,

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { heroContent } from "@/lib/data";
+import { heroContent, siteConfig } from "@/lib/data";
 
 export const SITE_NAME = heroContent.name;
+
+/** "@handle" from the X profile url, for twitter:creator and twitter:site. */
+export const X_HANDLE = `@${new URL(siteConfig.xUrl).pathname.replace(/^\/+|\/+$/g, "")}`;
 
 /** The one phrase used for the role everywhere: titles, descriptions and share cards. */
 export const ROLE = "Software Engineer";
@@ -21,7 +24,7 @@ interface PageMeta {
   /** Path starting with "/", resolved against metadataBase. */
   path: string;
   /** "article" adds the publish date, author and tags. */
-  article?: { publishedTime: string; tags: string[] };
+  article?: { publishedTime: string; modifiedTime?: string; tags: string[] };
   /** Extra alternates, e.g. the RSS feed link. */
   feed?: boolean;
   /** True when the page's own route has an opengraph-image file, so no shared card is added. */
@@ -53,11 +56,18 @@ export function pageMetadata({ title, description, path, article, feed, ownImage
       description,
       ...(ownImage ? {} : { images: SHARE_CARD }),
       ...(article
-        ? { publishedTime: article.publishedTime, authors: [SITE_NAME], tags: article.tags }
+        ? {
+            publishedTime: article.publishedTime,
+            ...(article.modifiedTime ? { modifiedTime: article.modifiedTime } : {}),
+            authors: [SITE_NAME],
+            tags: article.tags,
+          }
         : {}),
     },
     twitter: {
       card: "summary_large_image",
+      site: X_HANDLE,
+      creator: X_HANDLE,
       title: fullTitle,
       description,
       ...(ownImage ? {} : { images: SHARE_CARD.map((i) => i.url) }),

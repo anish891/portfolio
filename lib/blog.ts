@@ -26,6 +26,8 @@ export interface PostMeta {
   title: string;
   description: string;
   date: string; // ISO yyyy-mm-dd
+  /** Last meaningful revision, ISO yyyy-mm-dd. Set only when the post was revised after `date`. */
+  updated?: string;
   tags: string[];
   /** Slug of the project this post is about (matches lib/data.ts) */
   project?: string;
@@ -62,6 +64,13 @@ export function parsePostSource(file: string, raw: string): Post {
   if (!data.date || Number.isNaN(date.getTime())) {
     fail('"date" is missing or not a valid date (use yyyy-mm-dd)');
   }
+  let updated: string | undefined;
+  if (data.updated !== undefined) {
+    const u = new Date(data.updated);
+    if (Number.isNaN(u.getTime())) fail('"updated" is not a valid date (use yyyy-mm-dd)');
+    updated = u.toISOString().slice(0, 10);
+    if (updated < date.toISOString().slice(0, 10)) fail('"updated" is earlier than "date"');
+  }
   if (data.project && !projects.some((p) => p.id === data.project)) {
     fail(
       `"project: ${data.project}" does not match any project id (${projects
@@ -75,6 +84,7 @@ export function parsePostSource(file: string, raw: string): Post {
     title: String(data.title),
     description: String(data.description),
     date: date.toISOString().slice(0, 10),
+    ...(updated ? { updated } : {}),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     project: data.project ? String(data.project) : undefined,
     readingMinutes: readingMinutes(content),

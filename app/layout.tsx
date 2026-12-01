@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/data";
+import { X_HANDLE } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { siteGraph } from "@/lib/schema";
 import { Navbar } from "@/components/layout/Navbar";
@@ -57,6 +58,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: X_HANDLE,
+    creator: X_HANDLE,
     title: "Anish Tejwani — Software Engineer in Mumbai",
     description:
       "Software engineer in Mumbai. GraphSentinel, Unbake and ChainDeck.",

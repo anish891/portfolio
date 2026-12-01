@@ -16,6 +16,18 @@ describe("pageMetadata", () => {
     expect(m.twitter?.title).toBe("About — Anish Tejwani");
   });
 
+  it("credits the X account on every share card", () => {
+    expect(pageMetadata(base).twitter).toMatchObject({ site: "@anish_891", creator: "@anish_891" });
+  });
+
+  it("adds the modified time only when a post was updated", () => {
+    const og = (u?: string) =>
+      pageMetadata({ ...base, article: { publishedTime: "2026-10-23", modifiedTime: u, tags: [] } })
+        .openGraph as Record<string, unknown>;
+    expect(og("2026-11-02").modifiedTime).toBe("2026-11-02");
+    expect(og()).not.toHaveProperty("modifiedTime");
+  });
+
   it("marks articles with the publish date, author and tags", () => {
     const m = pageMetadata({ ...base, article: { publishedTime: "2026-10-23", tags: ["ai", "nifty"] } });
     expect(m.openGraph).toMatchObject({

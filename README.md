@@ -33,6 +33,7 @@ Add `content/blog/<slug>.mdx`:
 title: My post
 description: One sentence for the list and link previews.
 date: 2026-10-20
+updated: 2026-11-02   # optional: last real revision, shown on the post and in search metadata
 tags: [nextjs]
 project: chaindeck   # optional: a project id from lib/data.ts
 draft: true          # optional: hides the post everywhere
