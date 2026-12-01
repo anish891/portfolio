@@ -14,7 +14,6 @@ import {
   resume,
   siteConfig,
   socialLinks,
-  techStack,
 } from "@/lib/data";
 
 const root = process.cwd();
@@ -78,12 +77,6 @@ describe("site configuration", () => {
     expect(hrefs.includes("/work")).toBe(hasWorkHistory);
     expect(hrefs.some((h) => h.endsWith(".pdf"))).toBe(resume !== null);
     for (const item of navItems) expect(hrefs).toContain(item.href);
-  });
-
-  it("has a non-empty tech stack with no duplicate skills", () => {
-    const all = techStack.flatMap((c) => c.skills.map((s) => s.name));
-    expect(all.length).toBeGreaterThan(0);
-    expect(new Set(all).size).toBe(all.length);
   });
 });
 

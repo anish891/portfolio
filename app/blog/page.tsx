@@ -21,7 +21,7 @@ export default function BlogIndex() {
     <main id="main" className="wrap flex-1 pt-12">
       <JsonLd data={breadcrumbs([{ name: "Blog", path: "/blog" }])} />
       <header>
-        <h1 className="page-title">Writing</h1>
+        <h1 className="page-title">Blog</h1>
         <p className="muted mt-3">
           Write-ups on what I build: how it works, what broke, and what I&apos;d change.
         </p>

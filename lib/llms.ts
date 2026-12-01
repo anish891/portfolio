@@ -22,13 +22,12 @@ export function llmsTxt(posts: Pick<Post, "slug" | "title" | "description">[]): 
       (p) => `- [${p.title}](${siteConfig.url}/projects/${p.id}): ${p.description}`
     ),
     "",
-    "## Writing",
+    "## Blog",
     ...posts.map((p) => `- [${p.title}](${siteConfig.url}/blog/${p.slug}): ${p.description}`),
     "",
     "## Pages",
     ...(hasWorkHistory ? [`- [Work](${siteConfig.url}/work): work history and education`] : []),
     ...(resume ? [`- [Résumé](${siteConfig.url}${resume.url}): PDF, updated ${resume.updated}`] : []),
-    `- [Uses](${siteConfig.url}/uses): languages, frameworks and tools`,
     `- [All projects](${siteConfig.url}/projects)`,
     `- [Contact](${siteConfig.url}/contact): email and contact form`,
     `- [Blog](${siteConfig.url}/blog), with an [RSS feed](${siteConfig.url}/feed.xml)`,
@@ -80,7 +79,7 @@ export function llmsFullTxt(posts: Pick<Post, "slug" | "title" | "description" |
     "# Projects",
     "",
     ...projectSections,
-    "# Writing",
+    "# Blog",
     "",
     ...posts.map(
       (p) => `- ${p.date}: [${p.title}](${siteConfig.url}/blog/${p.slug}): ${p.description}`

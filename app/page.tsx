@@ -123,13 +123,13 @@ export default function Home() {
       </section>
 
       {posts.length > 0 && (
-        <section aria-labelledby="writing" className="mt-12">
+        <section aria-labelledby="blog" className="mt-12">
           <div className="mb-5 flex items-baseline justify-between gap-4">
-            <h2 id="writing" className="label">
-              Writing
+            <h2 id="blog" className="label">
+              Blog
             </h2>
             <Link href="/blog" className="ui">
-              All writing →
+              All posts →
             </Link>
           </div>
           <PostList posts={posts} />

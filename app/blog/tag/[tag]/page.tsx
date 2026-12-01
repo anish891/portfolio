@@ -46,7 +46,7 @@ export default async function TagPage({ params }: Props) {
       />
       <header>
         <Link href="/blog" className="ui">
-          ← All writing
+          ← All posts
         </Link>
         <h1 className="page-title mt-6">#{tag}</h1>
         <p className="ui muted mt-3">
