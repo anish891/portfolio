@@ -1,9 +1,13 @@
 import Link from "next/link";
-import { heroContent, projects, socialLinks } from "@/lib/data";
+import { heroContent, nowContent, projects, socialLinks, type NowItem } from "@/lib/data";
 import { getAllPosts, getPostsForProject } from "@/lib/blog";
 import { ProjectWriteUps } from "@/components/ui/ProjectLinks";
 import { ROLE } from "@/lib/seo";
 import { PostList } from "@/components/ui/PostList";
+
+function NowLink({ item }: { item: NowItem }) {
+  return <Link href={`/projects/${item.id}`}>{item.label}</Link>;
+}
 
 export default function Home() {
   const posts = getAllPosts().slice(0, 4);
@@ -18,17 +22,24 @@ export default function Home() {
         <p className="mt-6">{heroContent.intro}</p>
       </section>
 
-      {/* Same wording as "What I am working on" in the about-me post, minus its opening clause. */}
       <section aria-labelledby="now" className="mt-12">
         <h2 id="now" className="label mb-5">
           Now
         </h2>
         <p>
-          <Link href="/projects/chaindeck">ChainDeck</Link>, a live analytics dashboard for NIFTY
-          options. Before that came <Link href="/projects/unbake">Unbake</Link>, which recovers
-          spreadsheet formulas from plain values, and{" "}
-          <Link href="/projects/graph-sentinel">GraphSentinel</Link>, an investigation agent for
-          security alerts.
+          <NowLink item={nowContent.current} />, {nowContent.current.blurb}.
+          {nowContent.previous.length > 0 && (
+            <>
+              {" "}Before that came{" "}
+              {nowContent.previous.map((item, i) => (
+                <span key={item.id}>
+                  {i > 0 && (i === nowContent.previous.length - 1 ? ", and " : ", ")}
+                  <NowLink item={item} />, {item.blurb}
+                </span>
+              ))}
+              .
+            </>
+          )}
         </p>
       </section>
 

@@ -34,13 +34,18 @@ export interface Project {
 
 export interface SkillCategory {
   name: string;
-  icon: string;
   skills: Skill[];
 }
 
 export interface Skill {
   name: string;
-  icon?: string;
+}
+
+/** A project mentioned in the home page's "Now" section. `id` must match a project in `projects`. */
+export interface NowItem {
+  id: string;
+  label: string;
+  blurb: string;
 }
 
 export interface TimelineEntry {
@@ -79,13 +84,6 @@ export const siteConfig = {
   xUrl: "https://x.com/anish_891",
 };
 
-// ─── Quote ─────────────────────────────────────────────────────────────────
-
-export const quote = {
-  text: "Make it work, make it right, make it fast.",
-  author: "Kent Beck",
-};
-
 // ─── Hero Content ────────────────────────────────────────────────────────────
 
 export const heroContent = {
@@ -95,28 +93,40 @@ export const heroContent = {
   location: "Mumbai, India",
   status: "Open to full-time & freelance",
   email: "anishtejwani891@gmail.com",
-  roles: [
-    "Software Architect",
-    "Systems Builder",
-    "Product Engineer",
-    "Full-Stack Developer",
+};
+
+// ─── Now ─────────────────────────────────────────────────────────────────────
+// Home page "Now" section: the current project, then earlier ones. Keep "What I am working on"
+// in content/blog/about-me-in-no-particular-order.mdx in step with this.
+
+export const nowContent: { current: NowItem; previous: NowItem[] } = {
+  current: {
+    id: "chaindeck",
+    label: "ChainDeck",
+    blurb: "a live analytics dashboard for NIFTY options",
+  },
+  previous: [
+    {
+      id: "unbake",
+      label: "Unbake",
+      blurb: "which recovers spreadsheet formulas from plain values",
+    },
+    {
+      id: "graph-sentinel",
+      label: "GraphSentinel",
+      blurb: "an investigation agent for security alerts",
+    },
   ],
 };
 
 // ─── Personal details ────────────────────────────────────────────────────────
 // Self-reported, unverified.
 
-export const crewProfile = [
-  { label: "Strength log", value: "50 push-ups. 100 lb deadlift." },
-  {
-    label: "Field activity",
-    value: "Sports, played hard enough that injuries are routine.",
-  },
-  { label: "Fuel", value: "Tea. A lot of it." },
-  {
-    label: "Workshop",
-    value: "Building things, art and crafts, and trying whatever is new.",
-  },
+export const personalNotes: string[] = [
+  "50 push-ups. 100 lb deadlift.",
+  "Sports, played hard enough that injuries are routine.",
+  "Tea. A lot of it.",
+  "Building things, art and crafts, and trying whatever is new.",
 ];
 
 // ─── About ───────────────────────────────────────────────────────────────────
@@ -148,7 +158,6 @@ export const education: TimelineEntry[] = [];
 export const techStack: SkillCategory[] = [
   {
     name: "Languages",
-    icon: "Code2",
     skills: [
       { name: "Java" },
       { name: "Python" },
@@ -158,7 +167,6 @@ export const techStack: SkillCategory[] = [
   },
   {
     name: "Frontend",
-    icon: "Layout",
     skills: [
       { name: "React" },
       { name: "Next.js" },
@@ -168,7 +176,6 @@ export const techStack: SkillCategory[] = [
   },
   {
     name: "Backend",
-    icon: "Server",
     skills: [
       { name: "Node.js" },
       { name: "Express.js" },
@@ -178,7 +185,6 @@ export const techStack: SkillCategory[] = [
   },
   {
     name: "Data & Cloud",
-    icon: "Database",
     skills: [
       { name: "PostgreSQL" },
       { name: "Supabase" },
@@ -190,7 +196,6 @@ export const techStack: SkillCategory[] = [
   },
   {
     name: "AI & ML",
-    icon: "Brain",
     skills: [
       { name: "LangChain" },
       { name: "AI Agents" },
@@ -199,7 +204,6 @@ export const techStack: SkillCategory[] = [
   },
   {
     name: "Engineering",
-    icon: "GitBranch",
     skills: [
       { name: "Git" },
       { name: "GitHub" },

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { heroContent, navItems, projects, siteConfig, socialLinks, techStack } from "@/lib/data";
+import { heroContent, navItems, nowContent, projects, siteConfig, socialLinks, techStack } from "@/lib/data";
 
 const root = process.cwd();
 
@@ -60,5 +60,14 @@ describe("site configuration", () => {
     const all = techStack.flatMap((c) => c.skills.map((s) => s.name));
     expect(all.length).toBeGreaterThan(0);
     expect(new Set(all).size).toBe(all.length);
+  });
+});
+
+describe("now", () => {
+  it("only mentions projects that exist", () => {
+    const ids = new Set(projects.map((p) => p.id));
+    for (const item of [nowContent.current, ...nowContent.previous]) {
+      expect(ids.has(item.id), item.id).toBe(true);
+    }
   });
 });
