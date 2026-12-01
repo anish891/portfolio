@@ -25,11 +25,47 @@ export interface Project {
   proof: string[];
   techStack: string[];
   category: "ai" | "web" | "mobile";
+  /** Where the project stands today, shown next to it. */
+  status: ProjectStatus;
+  /** When the first public version shipped, e.g. "May 2025". Optional. */
+  shipped?: string;
   deployedUrl?: string;
   githubUrl?: string;
   image?: string;
   /** Callouts drawn over `image` (a 1280x800 screenshot). */
   annotations?: Annotation[];
+}
+
+export type ProjectStatus = "live" | "demo" | "paused" | "archived";
+
+export const projectStatusLabel: Record<ProjectStatus, string> = {
+  live: "Live",
+  demo: "Live demo",
+  paused: "Paused",
+  archived: "Archived",
+};
+
+/** "Live · Open source · Shipped May 2025": the status line shown with each project. */
+export function projectStatusText(p: Pick<Project, "status" | "shipped" | "githubUrl">): string {
+  return [
+    projectStatusLabel[p.status],
+    ...(p.githubUrl ? ["Open source"] : []),
+    ...(p.shipped ? [`Shipped ${p.shipped}`] : []),
+  ].join(" · ");
+}
+
+/** A smaller project listed in one line under the case studies. */
+export interface OtherProject {
+  title: string;
+  description: string;
+  url?: string;
+  year?: string;
+}
+
+/** One group on the /uses page, e.g. "Hardware" or "Editor". */
+export interface UsesSection {
+  name: string;
+  items: { name: string; note?: string }[];
 }
 
 export interface SkillCategory {
@@ -67,11 +103,12 @@ export interface SocialLink {
 
 // ─── Navigation ──────────────────────────────────────────────────────────────
 
+// The fixed pages. mainNav() adds Work and Resume once they have content.
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Writing", href: "/blog" },
-  { label: "About", href: "/about" },
+  { label: "Uses", href: "/uses" },
 ];
 
 // ─── Site ────────────────────────────────────────────────────────────────────
@@ -119,16 +156,6 @@ export const nowContent: { current: NowItem; previous: NowItem[] } = {
   ],
 };
 
-// ─── Personal details ────────────────────────────────────────────────────────
-// Self-reported, unverified.
-
-export const personalNotes: string[] = [
-  "50 push-ups. 100 lb deadlift.",
-  "Sports, played hard enough that injuries are routine.",
-  "Tea. A lot of it.",
-  "Building things, art and crafts, and trying whatever is new.",
-];
-
 // ─── About ───────────────────────────────────────────────────────────────────
 
 export const aboutContent = {
@@ -170,6 +197,23 @@ export const aboutContent = {
 export const experience: TimelineEntry[] = [];
 
 export const education: TimelineEntry[] = [];
+
+/** True once there is any work history or education to show on /work. */
+export const hasWorkHistory = experience.length > 0 || education.length > 0;
+
+// ─── Résumé and photo ────────────────────────────────────────────────────────
+// Résumé: put the PDF in public/ (e.g. public/resume.pdf) and set url to "/resume.pdf".
+// A "Resume" link then appears in the nav and on /work. `updated` is shown next to it.
+export const resume: { url: string; updated: string } | null = null;
+
+// Photo or avatar: put the image in public/ (square, at least 256x256) and set src.
+// It then shows next to your name on the home page and is added to the Person schema.
+export const avatar: { src: string; alt: string } | null = null;
+
+// ─── Uses ────────────────────────────────────────────────────────────────────
+// Extra groups on /uses, shown under the tech stack. Empty groups are skipped.
+// Example: { name: "Hardware", items: [{ name: "MacBook Pro 14\" M3", note: "daily driver" }] }
+export const usesContent: UsesSection[] = [];
 
 // ─── Tech Stack ──────────────────────────────────────────────────────────────
 
@@ -261,6 +305,7 @@ export const projects: Project[] = [
       "Vercel",
     ],
     category: "web",
+    status: "live",
     deployedUrl: "https://chaindeck.vercel.app/",
     image: "/projects/chaindeck.jpg",
     annotations: [
@@ -315,6 +360,7 @@ export const projects: Project[] = [
     ],
     techStack: ["JavaScript", "HTML5", "CSS3", "Vercel"],
     category: "web",
+    status: "live",
     deployedUrl: "https://unbake.vercel.app/",
     image: "/projects/unbake.jpg",
     annotations: [
@@ -369,6 +415,7 @@ export const projects: Project[] = [
     ],
     techStack: ["Python", "FastAPI", "FalkorDB", "React", "TypeScript", "Docker"],
     category: "ai",
+    status: "demo",
     deployedUrl: "https://graphsentinel-ai.vercel.app/",
     image: "/projects/graphsentinel.jpg",
     annotations: [
@@ -408,6 +455,11 @@ export const projects: Project[] = [
   },
 ];
 
+// ─── Other projects ──────────────────────────────────────────────────────────
+// Smaller builds, experiments and hackathon projects: one line each under the case studies on
+// /projects. Newest first. The section stays hidden while this is empty.
+export const otherProjects: OtherProject[] = [];
+
 // ─── Social Links ────────────────────────────────────────────────────────────
 
 export const socialLinks: SocialLink[] = [
@@ -432,3 +484,17 @@ export const socialLinks: SocialLink[] = [
     icon: "Mail",
   },
 ];
+
+/**
+ * The header navigation: the fixed pages, plus Work once there is work history or education and
+ * Resume once a résumé is set, so the nav never links to an empty page.
+ */
+export function mainNav(): NavItem[] {
+  const [home, ...rest] = navItems;
+  return [
+    home,
+    ...(hasWorkHistory ? [{ label: "Work", href: "/work" }] : []),
+    ...rest,
+    ...(resume ? [{ label: "Resume", href: resume.url }] : []),
+  ];
+}

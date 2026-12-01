@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects, SCREENSHOT_SIZE } from "@/lib/data";
+import { projectStatusText, projects, SCREENSHOT_SIZE } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { breadcrumbs, softwareApplication, softwareSourceCode } from "@/lib/schema";
@@ -58,6 +58,7 @@ export default async function ProjectPage({ params }: Props) {
           <h1 className="page-title mt-6">{project.title}</h1>
           <p className="muted mt-3">{project.description}</p>
           <div className="mt-5 space-y-1">
+            <p className="ui muted">{projectStatusText(project)}</p>
             {project.proof.length > 0 && <p className="ui">{project.proof.join(" · ")}</p>}
             <p className="ui muted">{project.techStack.join(" · ")}</p>
             <ProjectLinks project={project} />

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navItems, heroContent } from "@/lib/data";
+import { mainNav, heroContent } from "@/lib/data";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export function Navbar() {
@@ -18,9 +18,19 @@ export function Navbar() {
         <div className="flex items-center gap-x-3">
           <nav aria-label="Main">
             <ul className="flex flex-wrap items-center gap-x-4">
-              {navItems.map((item) => {
+              {mainNav().map((item) => {
                 const active =
                   item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                // Files such as the résumé PDF are plain links, not client-side routes.
+                if (/\.\w+$/.test(item.href)) {
+                  return (
+                    <li key={item.href}>
+                      <a href={item.href} className="inline-block py-1.5 text-muted hover:text-text">
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                }
                 return (
                   <li key={item.href}>
                     <Link

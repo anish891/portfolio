@@ -1,8 +1,23 @@
 import Link from "next/link";
-import { heroContent, nowContent, projects, socialLinks, type NowItem } from "@/lib/data";
+import Image from "next/image";
+import {
+  avatar,
+  experience,
+  hasWorkHistory,
+  heroContent,
+  nowContent,
+  projectStatusText,
+  projects,
+  socialLinks,
+  type NowItem,
+} from "@/lib/data";
+import { CopyText } from "@/components/ui/CopyText";
+import { Timeline } from "@/components/ui/Timeline";
 import { getAllPosts, getPostsForProject } from "@/lib/blog";
 import { ProjectWriteUps } from "@/components/ui/ProjectLinks";
 import { ROLE } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { profilePage } from "@/lib/schema";
 import { PostList } from "@/components/ui/PostList";
 
 function NowLink({ item }: { item: NowItem }) {
@@ -14,10 +29,31 @@ export default function Home() {
 
   return (
     <main id="main" className="wrap flex-1 pt-12">
+      <JsonLd data={profilePage()} />
       <section>
-        <h1 className="page-title">{heroContent.name}</h1>
-        <p className="ui muted mt-2">
-          {ROLE} · {heroContent.location}
+        <div className="flex items-center gap-4">
+          {avatar && (
+            <Image
+              src={avatar.src}
+              alt={avatar.alt}
+              width={64}
+              height={64}
+              preload
+              className="h-16 w-16 shrink-0 rounded-full object-cover"
+            />
+          )}
+          <div>
+            <h1 className="page-title">{heroContent.name}</h1>
+            <p className="ui muted mt-2">
+              {ROLE} · {heroContent.location}
+            </p>
+          </div>
+        </div>
+        <p className="ui mt-3 flex flex-wrap items-center gap-x-2">
+          <a href={`mailto:${heroContent.email}`} className="inline-block py-1">
+            {heroContent.email}
+          </a>
+          <CopyText text={heroContent.email} label="Copy email address" />
         </p>
         <p className="mt-6">{heroContent.intro}</p>
       </section>
@@ -43,6 +79,20 @@ export default function Home() {
         </p>
       </section>
 
+      {hasWorkHistory && experience.length > 0 && (
+        <section aria-labelledby="experience" className="mt-12">
+          <div className="mb-5 flex items-baseline justify-between gap-4">
+            <h2 id="experience" className="label">
+              Experience
+            </h2>
+            <Link href="/work" className="ui">
+              All experience →
+            </Link>
+          </div>
+          <Timeline entries={experience.slice(0, 3)} compact />
+        </section>
+      )}
+
       <section aria-labelledby="projects" className="mt-12">
         <div className="mb-5 flex items-baseline justify-between gap-4">
           <h2 id="projects" className="label">
@@ -58,6 +108,7 @@ export default function Home() {
               <h3 className="text-[19px]">
                 <Link href={`/projects/${project.id}`}>{project.title}</Link>
               </h3>
+              <p className="ui muted mt-0.5">{projectStatusText(project)}</p>
               <p className="mt-1">{project.description}</p>
               {project.proof.length > 0 && (
                 <p className="ui mt-1.5">{project.proof.join(" · ")}</p>

@@ -1,4 +1,4 @@
-import { aboutContent, heroContent, siteConfig, socialLinks, type Project } from "@/lib/data";
+import { aboutContent, avatar, education, experience, heroContent, siteConfig, socialLinks, type Project } from "@/lib/data";
 import { BIO, ROLE, SITE_NAME } from "@/lib/seo";
 
 const CONTEXT = "https://schema.org";
@@ -9,6 +9,16 @@ export const WEBSITE_ID = `${siteConfig.url}/#website`;
 
 const personRef = { "@id": PERSON_ID };
 const abs = (path: string) => `${siteConfig.url}${path}`;
+
+/** Current employer (an experience entry ending "Present") and schools, when there are any. */
+function worksForAndAlumni() {
+  const org = (name: string, url?: string) => ({ "@type": "Organization", name, ...(url ? { url } : {}) });
+  const current = experience.filter((e) => e.end === "Present");
+  return {
+    ...(current.length ? { worksFor: current.map((e) => org(e.organization, e.url)) } : {}),
+    ...(education.length ? { alumniOf: education.map((e) => org(e.organization, e.url)) } : {}),
+  };
+}
 
 /** The person and the site, defined once in the root layout. */
 export function siteGraph() {
@@ -25,6 +35,8 @@ export function siteGraph() {
         email: `mailto:${heroContent.email}`,
         address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
         knowsAbout: aboutContent.expertise,
+        ...(avatar ? { image: abs(avatar.src) } : {}),
+        ...worksForAndAlumni(),
         sameAs: socialLinks.filter((l) => l.icon !== "Mail").map((l) => l.url),
       },
       {
@@ -39,31 +51,16 @@ export function siteGraph() {
   };
 }
 
-/** Marks /about as the profile page of the person defined in the root layout. */
+/** Marks the home page as the profile page of the person defined in the root layout. */
 export function profilePage() {
   return {
     "@context": CONTEXT,
     "@type": "ProfilePage",
-    "@id": abs("/about#profile"),
-    url: abs("/about"),
-    name: `About ${heroContent.name}`,
+    "@id": abs("/#profile"),
+    url: siteConfig.url,
+    name: heroContent.name,
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: personRef,
-  };
-}
-
-/** FAQPage markup for the same questions the about page shows. */
-export function faqPage(items: { question: string; answer: string }[]) {
-  return {
-    "@context": CONTEXT,
-    "@type": "FAQPage",
-    "@id": abs("/about#faq"),
-    isPartOf: { "@id": WEBSITE_ID },
-    mainEntity: items.map((i) => ({
-      "@type": "Question",
-      name: i.question,
-      acceptedAnswer: { "@type": "Answer", text: i.answer },
-    })),
   };
 }
 

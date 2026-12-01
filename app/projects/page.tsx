@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { projects } from "@/lib/data";
+import { otherProjects, projectStatusText, projects } from "@/lib/data";
 import { getPostsForProject } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -33,6 +33,7 @@ export default function ProjectsIndex() {
             <h2 className="text-[22px]">
               <Link href={`/projects/${p.id}`}>{p.title}</Link>
             </h2>
+            <p className="ui muted mt-1">{projectStatusText(p)}</p>
             <p className="mt-2">{p.description}</p>
             {p.proof.length > 0 && <p className="ui mt-3">{p.proof.join(" · ")}</p>}
             <p className="ui muted mt-1">
@@ -47,6 +48,29 @@ export default function ProjectsIndex() {
           </li>
         ))}
       </ul>
+
+      {otherProjects.length > 0 && (
+        <section aria-labelledby="other-projects" className="mt-16">
+          <h2 id="other-projects" className="label mb-5">
+            Other projects
+          </h2>
+          <ul className="space-y-3">
+            {otherProjects.map((p) => (
+              <li key={p.title}>
+                {p.url ? (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer">
+                    {p.title}
+                  </a>
+                ) : (
+                  p.title
+                )}
+                {p.year && <span className="ui muted"> · {p.year}</span>}
+                <span className="muted"> — {p.description}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

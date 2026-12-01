@@ -79,3 +79,9 @@ describe("page schema", () => {
     expect(b).toMatchObject({ datePublished: "2026-10-23", dateModified: "2026-11-02" });
   });
 });
+
+describe("profile page", () => {
+  it("points at the home page, since /about was removed", () => {
+    expect(profilePage()).toMatchObject({ "@type": "ProfilePage", url: siteConfig.url });
+  });
+});

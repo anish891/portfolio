@@ -3,7 +3,7 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { AI_SEARCH_CRAWLERS, AI_TRAINING_CRAWLERS } from "@/lib/crawlers";
 import { llmsFullTxt, llmsTxt } from "@/lib/llms";
-import { projects, siteConfig } from "@/lib/data";
+import { hasWorkHistory, projects, siteConfig } from "@/lib/data";
 import { getAllTags } from "@/lib/blog";
 
 describe("robots", () => {
@@ -46,6 +46,12 @@ describe("sitemap", () => {
     for (const p of projects) expect(entries.map((e) => e.url)).toContain(`${siteConfig.url}/projects/${p.id}`);
     const urls = entries.map((e) => e.url);
     expect(new Set(urls).size).toBe(urls.length);
+  });
+
+  it("lists /uses, and /work only when there is work history", () => {
+    const urls = entries.map((e) => e.url);
+    expect(urls).toContain(`${siteConfig.url}/uses`);
+    expect(urls.includes(`${siteConfig.url}/work`)).toBe(hasWorkHistory);
   });
 
   it("lists the contact page and only tags shared by more than one post", () => {
