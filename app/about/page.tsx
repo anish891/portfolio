@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import {
   aboutContent,
-  crewProfile,
   education,
   experience,
   heroContent,
+  personalNotes,
   techStack,
   type TimelineEntry,
 } from "@/lib/data";
@@ -75,8 +75,8 @@ export default function AboutPage() {
           </ul>
 
           <h2 id="personal">Personal</h2>
-          {crewProfile.map((row) => (
-            <p key={row.label}>{row.value}</p>
+          {personalNotes.map((note) => (
+            <p key={note}>{note}</p>
           ))}
 
           {experience.length > 0 && (
