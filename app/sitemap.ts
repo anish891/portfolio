@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projects, siteConfig } from "@/lib/data";
+import { hasWorkHistory, projects, siteConfig } from "@/lib/data";
 import { getAllPosts, getAllTags, getPostsForTag } from "@/lib/blog";
 
 // lastModified is only set where the date is known: a post's own date, or the newest post on a
@@ -16,8 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteConfig.url },
     { url: `${siteConfig.url}/blog`, lastModified: allPosts[0]?.date },
     { url: `${siteConfig.url}/projects` },
-    { url: `${siteConfig.url}/about` },
     { url: `${siteConfig.url}/contact` },
+    { url: `${siteConfig.url}/uses` },
+    ...(hasWorkHistory ? [{ url: `${siteConfig.url}/work` }] : []),
     // A tag with a single post lists nothing the post page does not, so only shared tags are listed.
     ...getAllTags().filter(({ count }) => count > 1).map(({ tag }) => ({
       url: `${siteConfig.url}/blog/tag/${encodeURIComponent(tag)}`,

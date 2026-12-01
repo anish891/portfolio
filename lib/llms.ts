@@ -1,4 +1,4 @@
-import { aboutContent, heroContent, projects, siteConfig, socialLinks } from "@/lib/data";
+import { aboutContent, experience, hasWorkHistory, heroContent, projects, resume, siteConfig, socialLinks } from "@/lib/data";
 import { BIO } from "@/lib/seo";
 import type { Post } from "@/lib/blog";
 
@@ -26,7 +26,9 @@ export function llmsTxt(posts: Pick<Post, "slug" | "title" | "description">[]): 
     ...posts.map((p) => `- [${p.title}](${siteConfig.url}/blog/${p.slug}): ${p.description}`),
     "",
     "## Pages",
-    `- [About](${siteConfig.url}/about): background, interests and tools`,
+    ...(hasWorkHistory ? [`- [Work](${siteConfig.url}/work): work history and education`] : []),
+    ...(resume ? [`- [Résumé](${siteConfig.url}${resume.url}): PDF, updated ${resume.updated}`] : []),
+    `- [Uses](${siteConfig.url}/uses): languages, frameworks and tools`,
     `- [All projects](${siteConfig.url}/projects)`,
     `- [Contact](${siteConfig.url}/contact): email and contact form`,
     `- [Blog](${siteConfig.url}/blog), with an [RSS feed](${siteConfig.url}/feed.xml)`,
@@ -65,6 +67,16 @@ export function llmsFullTxt(posts: Pick<Post, "slug" | "title" | "description" |
     `Contact: ${heroContent.email}. Status: ${heroContent.status}.`,
     `Interests: ${aboutContent.interests.join(", ")}.`,
     "",
+    ...(experience.length
+      ? [
+          "# Experience",
+          "",
+          ...experience.map(
+            (e) => `- ${e.title}, ${e.organization} (${e.start} – ${e.end})${e.location ? `, ${e.location}` : ""}`
+          ),
+          "",
+        ]
+      : []),
     "# Projects",
     "",
     ...projectSections,

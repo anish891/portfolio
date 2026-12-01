@@ -39,6 +39,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
+  // /about was removed; send old links and search results to the home page.
+  async redirects() {
+    return [{ source: "/about", destination: "/", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
