@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: Props) {
       {posts.length > 0 && (
         <section id="writing" aria-labelledby="writing-label" className="mt-12 scroll-mt-6">
           <h2 id="writing-label" className="label mb-5">
-            Writing
+            Blog posts
           </h2>
           <PostList posts={posts} />
         </section>

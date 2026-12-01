@@ -62,19 +62,9 @@ export interface OtherProject {
   year?: string;
 }
 
-/** One group on the /uses page, e.g. "Hardware" or "Editor". */
 export interface UsesSection {
   name: string;
   items: { name: string; note?: string }[];
-}
-
-export interface SkillCategory {
-  name: string;
-  skills: Skill[];
-}
-
-export interface Skill {
-  name: string;
 }
 
 /** A project mentioned in the home page's "Now" section. `id` must match a project in `projects`. */
@@ -107,8 +97,7 @@ export interface SocialLink {
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "Writing", href: "/blog" },
-  { label: "Uses", href: "/uses" },
+  { label: "Blog", href: "/blog" },
 ];
 
 // ─── Site ────────────────────────────────────────────────────────────────────
@@ -209,73 +198,6 @@ export const resume: { url: string; updated: string } | null = null;
 // Photo or avatar: put the image in public/ (square, at least 256x256) and set src.
 // It then shows next to your name on the home page and is added to the Person schema.
 export const avatar: { src: string; alt: string } | null = null;
-
-// ─── Uses ────────────────────────────────────────────────────────────────────
-// Extra groups on /uses, shown under the tech stack. Empty groups are skipped.
-// Example: { name: "Hardware", items: [{ name: "MacBook Pro 14\" M3", note: "daily driver" }] }
-export const usesContent: UsesSection[] = [];
-
-// ─── Tech Stack ──────────────────────────────────────────────────────────────
-
-export const techStack: SkillCategory[] = [
-  {
-    name: "Languages",
-    skills: [
-      { name: "Java" },
-      { name: "Python" },
-      { name: "TypeScript" },
-      { name: "JavaScript" },
-    ],
-  },
-  {
-    name: "Frontend",
-    skills: [
-      { name: "React" },
-      { name: "Next.js" },
-      { name: "Tailwind" },
-      { name: "Flutter" },
-    ],
-  },
-  {
-    name: "Backend",
-    skills: [
-      { name: "Node.js" },
-      { name: "Express.js" },
-      { name: "FastAPI" },
-      { name: "REST APIs" },
-    ],
-  },
-  {
-    name: "Data & Cloud",
-    skills: [
-      { name: "PostgreSQL" },
-      { name: "Supabase" },
-      { name: "Firebase" },
-      { name: "Redis" },
-      { name: "FalkorDB" },
-      { name: "Vercel" },
-    ],
-  },
-  {
-    name: "AI & ML",
-    skills: [
-      { name: "LangChain" },
-      { name: "AI Agents" },
-      { name: "LLM Integrations" },
-    ],
-  },
-  {
-    name: "Engineering",
-    skills: [
-      { name: "Git" },
-      { name: "GitHub" },
-      { name: "CI/CD" },
-      { name: "GitHub Actions" },
-      { name: "Docker" },
-      { name: "Agile" },
-    ],
-  },
-];
 
 // ─── Projects ────────────────────────────────────────────────────────────────
 

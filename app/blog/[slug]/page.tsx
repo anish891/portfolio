@@ -51,7 +51,7 @@ export default async function PostPage({ params }: Props) {
       <article>
         <header>
           <Link href="/blog" className="ui">
-            ← All writing
+            ← All posts
           </Link>
           <h1 className="page-title mt-6">{post.title}</h1>
           <p className="ui muted mt-3">
@@ -119,7 +119,7 @@ export default async function PostPage({ params }: Props) {
         )}
 
         <p className="mt-8">
-          <Link href="/blog">← All writing</Link>
+          <Link href="/blog">← All posts</Link>
         </p>
       </footer>
     </main>

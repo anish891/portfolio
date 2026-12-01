@@ -2,18 +2,18 @@ import { describe, expect, it } from "vitest";
 import { pageMetadata, ROLE } from "@/lib/seo";
 
 describe("pageMetadata", () => {
-  const base = { title: "Uses", description: "d", path: "/uses" };
+  const base = { title: "Blog", description: "d", path: "/blog" };
 
   it("gives the page its own canonical and og:url, not the home page's", () => {
     const m = pageMetadata(base);
-    expect(m.alternates?.canonical).toBe("/uses");
-    expect(m.openGraph?.url).toBe("/uses");
+    expect(m.alternates?.canonical).toBe("/blog");
+    expect(m.openGraph?.url).toBe("/blog");
   });
 
   it("repeats the site name in social titles, since the title template does not apply there", () => {
     const m = pageMetadata(base);
-    expect(m.openGraph?.title).toBe("Uses — Anish Tejwani");
-    expect(m.twitter?.title).toBe("Uses — Anish Tejwani");
+    expect(m.openGraph?.title).toBe("Blog — Anish Tejwani");
+    expect(m.twitter?.title).toBe("Blog — Anish Tejwani");
   });
 
   it("credits the X account on every share card", () => {
@@ -57,7 +57,7 @@ describe("pageMetadata", () => {
 });
 
 describe("pageMetadata share image", () => {
-  const base = { title: "Uses", description: "d", path: "/uses" };
+  const base = { title: "Blog", description: "d", path: "/blog" };
 
   it("adds the shared card to pages that have no card of their own", () => {
     const m = pageMetadata(base);

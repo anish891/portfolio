@@ -48,9 +48,9 @@ describe("sitemap", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it("lists /uses, and /work only when there is work history", () => {
+  it("lists /work only when there is work history, and no removed pages", () => {
     const urls = entries.map((e) => e.url);
-    expect(urls).toContain(`${siteConfig.url}/uses`);
+    for (const removed of ["/about", "/uses"]) expect(urls).not.toContain(`${siteConfig.url}${removed}`);
     expect(urls.includes(`${siteConfig.url}/work`)).toBe(hasWorkHistory);
   });
 

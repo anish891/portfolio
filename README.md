@@ -18,11 +18,10 @@ All site content (projects, skills, links, experience, education) lives in [`lib
 
 | Route | What it is |
 | --- | --- |
-| `/` | Intro, projects, latest writing, contact links |
+| `/` | Intro, projects, latest blog posts, contact links |
 | `/projects`, `/projects/[slug]` | Case study per project, with related posts |
 | `/blog`, `/blog/[slug]` | MDX blog, with RSS at `/feed.xml` |
 | `/work` | Experience and education (hidden until `lib/data.ts` has entries) |
-| `/uses` | Languages, frameworks, tools and setup |
 | `/contact` | Email, profiles and the contact form |
 
 ## Writing a post
