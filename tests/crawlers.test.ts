@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import { ALLOWED_AI_CRAWLERS, BLOCKED_TRAINING_CRAWLERS } from "@/lib/crawlers";
+import { AI_SEARCH_CRAWLERS, AI_TRAINING_CRAWLERS } from "@/lib/crawlers";
 import { llmsFullTxt, llmsTxt } from "@/lib/llms";
 import { projects, siteConfig } from "@/lib/data";
 import { getAllTags } from "@/lib/blog";
@@ -20,15 +20,18 @@ describe("robots", () => {
     }
   });
 
-  it("blocks the training bots", () => {
+  it("allows the training bots", () => {
     for (const bot of ["GPTBot", "ClaudeBot", "CCBot", "Google-Extended", "Applebot-Extended"]) {
-      expect(forAgent(bot)).toMatchObject({ disallow: "/" });
+      expect(forAgent(bot)).toMatchObject({ allow: "/" });
     }
   });
 
-  it("never lists a bot in both groups", () => {
-    const both = ALLOWED_AI_CRAWLERS.filter((b) => BLOCKED_TRAINING_CRAWLERS.includes(b));
-    expect(both).toEqual([]);
+  it("blocks nothing for any crawler", () => {
+    expect(rules.filter((r) => r.disallow !== undefined)).toEqual([]);
+  });
+
+  it("never lists a bot as both a search and a training crawler", () => {
+    expect(AI_SEARCH_CRAWLERS.filter((b) => AI_TRAINING_CRAWLERS.includes(b))).toEqual([]);
   });
 
   it("points at the sitemap", () => {
